@@ -1,0 +1,140 @@
+name: Proponer un mod nuevo / Propose a new mod
+description: Un mod de accesibilidad que todavía no está en el catálogo. / An accessibility mod that is not in the catalog yet.
+title: "Mod nuevo: "
+labels: ["mod nuevo", "recibida"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por proponer un mod. Cada propuesta se revisa a mano antes de entrar al catálogo: nada entra solo.
+        Puedes escribir en español o en inglés.
+
+        Thank you for proposing a mod. Every proposal is reviewed by hand before it enters the catalog: nothing goes in automatically.
+        You can write in Spanish or English.
+  - type: input
+    id: nombre
+    attributes:
+      label: Nombre del mod / Mod name
+    validations:
+      required: true
+  - type: input
+    id: juego
+    attributes:
+      label: Juego / Game
+      description: El nombre del juego, como aparece en la tienda. / The game's name, as shown in the store.
+    validations:
+      required: true
+  - type: dropdown
+    id: tienda
+    attributes:
+      label: Dónde se consigue el juego / Where the game is sold
+      multiple: true
+      options:
+        - Steam
+        - GOG
+        - Epic Games
+        - Xbox / Microsoft Store
+        - Emulador / Emulator
+        - Es un juego aparte, no un mod / It is a standalone game, not a mod
+        - Otro / Other
+    validations:
+      required: true
+  - type: input
+    id: enlace
+    attributes:
+      label: Enlace de descarga / Download link
+      description: |
+        El enlace directo al archivo (.zip, .7z, .exe...). Lo mejor es una publicación de GitHub (Releases).
+        Direct link to the file (.zip, .7z, .exe...). A GitHub release is best.
+      placeholder: https://github.com/usuario/mod/releases/download/v1.0/Mod.zip
+    validations:
+      required: true
+  - type: input
+    id: pagina
+    attributes:
+      label: Página del mod (opcional) / Mod page (optional)
+  - type: input
+    id: version
+    attributes:
+      label: Versión / Version
+    validations:
+      required: true
+  - type: dropdown
+    id: autor
+    attributes:
+      label: ¿Eres el autor del mod? / Are you the mod's author?
+      options:
+        - Sí, soy el autor / Yes, I am the author
+        - No, lo propongo yo / No, I am suggesting it
+    validations:
+      required: true
+  - type: dropdown
+    id: voz
+    attributes:
+      label: ¿Cómo habla? / How does it speak?
+      multiple: true
+      options:
+        - Con NVDA / With NVDA
+        - Con JAWS / With JAWS
+        - Con la voz de Windows (SAPI) / With the Windows voice (SAPI)
+        - No lo sé / I don't know
+    validations:
+      required: true
+  - type: input
+    id: idiomas
+    attributes:
+      label: Idiomas en los que habla / Languages it speaks
+      placeholder: Español, English
+    validations:
+      required: true
+  - type: textarea
+    id: instalar
+    attributes:
+      label: Cómo se instala / How to install it
+      description: |
+        Paso a paso: qué archivos van en qué carpeta del juego, o qué instalador se ejecuta.
+        Step by step: which files go into which game folder, or which installer to run.
+    validations:
+      required: true
+  - type: textarea
+    id: requisitos
+    attributes:
+      label: Qué necesita (opcional) / Requirements (optional)
+      description: |
+        Por ejemplo BepInEx 5, MelonLoader, otro mod o una versión concreta del juego.
+        For example BepInEx 5, MelonLoader, another mod or a specific game version.
+  - type: textarea
+    id: comprobar
+    attributes:
+      label: Cómo saber que funciona (opcional) / How to tell it works (optional)
+      description: |
+        Por ejemplo: "al abrir el juego dice 'mod cargado'". / For example: "when the game starts it says 'mod loaded'".
+  - type: dropdown
+    id: en_linea
+    attributes:
+      label: ¿Es un juego en línea? / Is it an online game?
+      options:
+        - "No"
+        - Sí / Yes
+    validations:
+      required: true
+  - type: dropdown
+    id: adultos
+    attributes:
+      label: ¿El juego es solo para mayores de 18? / Is the game adults-only (18+)?
+      options:
+        - "No"
+        - Sí / Yes
+    validations:
+      required: true
+  - type: checkboxes
+    id: reglas
+    attributes:
+      label: Reglas / Rules
+      options:
+        - label: El archivo no incluye el juego, ROMs ni otros archivos pirateados. / The file does not include the game, ROMs or other pirated files.
+          required: true
+        - label: El mod se puede descargar gratis, o soy el autor y doy permiso. / The mod is free to download, or I am the author and I give permission.
+          required: true
+        - label: Entiendo que la propuesta se revisa antes de entrar y que puede no aceptarse. / I understand the proposal is reviewed first and may not be accepted.
+          required: true

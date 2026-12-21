@@ -1,0 +1,39 @@
+name: Avisar de una versión nueva / Report a new version
+description: Un mod que ya está en el catálogo sacó una versión nueva. / A mod already in the catalog has a new version.
+title: "Versión nueva: "
+labels: ["nueva versión", "recibida"]
+body:
+  - type: input
+    id: nombre
+    attributes:
+      label: Nombre del mod / Mod name
+      description: Como aparece en el Gestor de mods. / As shown in the mod manager.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión nueva / New version
+    validations:
+      required: true
+  - type: input
+    id: enlace
+    attributes:
+      label: Enlace de descarga / Download link
+      description: El enlace directo al archivo de la versión nueva. / Direct link to the new version's file.
+    validations:
+      required: true
+  - type: dropdown
+    id: instalacion
+    attributes:
+      label: ¿Cambió la forma de instalarlo? / Did the way to install it change?
+      options:
+        - No, se instala igual / No, it installs the same way
+        - Sí (explícalo abajo) / Yes (explain below)
+        - No lo sé / I don't know
+    validations:
+      required: true
+  - type: textarea
+    id: cambios
+    attributes:
+      label: Qué cambió (opcional) / What changed (optional)

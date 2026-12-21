@@ -1,0 +1,35 @@
+name: Avisar de un problema / Report a problem
+description: Un mod del catálogo no funciona, no habla o su enlace está roto. / A catalog mod does not work, does not speak or its link is broken.
+title: "Problema: "
+labels: ["problema", "recibida"]
+body:
+  - type: input
+    id: nombre
+    attributes:
+      label: Nombre del mod / Mod name
+      description: Como aparece en el Gestor de mods. / As shown in the mod manager.
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Qué pasa / What happens
+      options:
+        - El enlace está roto o no se descarga / The link is broken or does not download
+        - No se instala / It does not install
+        - Se instala, pero no habla / It installs, but does not speak
+        - El juego no abre o se cierra / The game does not open or crashes
+        - Otro / Other
+    validations:
+      required: true
+  - type: textarea
+    id: detalle
+    attributes:
+      label: Qué pasó, con el mensaje exacto si lo hubo / What happened, with the exact message if any
+    validations:
+      required: true
+  - type: input
+    id: version_gestor
+    attributes:
+      label: Versión del Gestor de mods (opcional) / Mod manager version (optional)
+      description: Está en el menú Ayuda, Acerca del programa. / It is in the Help menu, "Acerca del programa" (About).

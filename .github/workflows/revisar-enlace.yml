@@ -1,0 +1,38 @@
+name: Revisar enlace
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: revisar-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  revisar:
+    if: contains(github.event.issue.labels.*.name, 'mod nuevo') || contains(github.event.issue.labels.*.name, 'nueva versión')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar y calcular la huella
+        env:
+          CUERPO: ${{ github.event.issue.body }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 herramientas/revisar_enlace.py comentario.md
+      - name: Escribir o actualizar el comentario
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUMERO: ${{ github.event.issue.number }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$NUMERO/comments" --paginate \
+               -q '.[] | select(.user.login == "github-actions[bot]" and (.body | contains("<!-- revision-automatica -->"))) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@comentario.md > /dev/null
+          else
+            gh issue comment "$NUMERO" -R "$GITHUB_REPOSITORY" --body-file comentario.md
+          fi
