@@ -1,9 +1,9 @@
-# Propuestas de mods para el Gestor de mods accesible
+# Propuestas de mods para Necronomicón Launcher
 
 [English below](#mod-proposals-for-the-accessible-mod-manager)
 
 ¿Hiciste un mod de accesibilidad, o conoces uno que falta en el
-[Gestor de mods accesible](https://github.com/lucifernava/gestor-mods-accesible)? Cuéntamelo aquí.
+[Necronomicón Launcher](https://github.com/lucifernava/necronomicon-launcher)? Cuéntamelo aquí.
 
 **Nada entra solo al catálogo.** Cada mod se baja, se pasa por un antivirus y se prueba su instalación
 antes de agregarlo. El programa solo acepta el catálogo firmado, así que ese paso no se puede saltar.
@@ -42,10 +42,10 @@ Mira la etiqueta:
 
 ---
 
-# Mod proposals for the Accessible Mod Manager
+# Mod proposals for Necronomicón Launcher
 
 Made an accessibility mod, or know one that is missing from the
-[Accessible Mod Manager](https://github.com/lucifernava/gestor-mods-accesible)? Tell me here.
+[Necronomicón Launcher](https://github.com/lucifernava/necronomicon-launcher)? Tell me here.
 
 **Nothing gets into the catalog by itself.** Each mod is downloaded, scanned with an antivirus and
 test-installed before it is added. The program only accepts the signed catalog, so that step can't be skipped.
