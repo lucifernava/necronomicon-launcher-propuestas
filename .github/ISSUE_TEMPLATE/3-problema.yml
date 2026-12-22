@@ -7,7 +7,7 @@ body:
     id: nombre
     attributes:
       label: Nombre del mod / Mod name
-      description: Como aparece en el Gestor de mods. / As shown in the mod manager.
+      description: Como aparece en Necronomicón Launcher. / As shown in the mod manager.
     validations:
       required: true
   - type: dropdown
@@ -31,5 +31,5 @@ body:
   - type: input
     id: version_gestor
     attributes:
-      label: Versión del Gestor de mods (opcional) / Mod manager version (optional)
+      label: Versión de Necronomicón Launcher (opcional) / Mod manager version (optional)
       description: Está en el menú Ayuda, Acerca del programa. / It is in the Help menu, "Acerca del programa" (About).
