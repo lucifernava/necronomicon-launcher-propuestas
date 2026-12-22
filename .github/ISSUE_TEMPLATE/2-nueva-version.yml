@@ -7,7 +7,7 @@ body:
     id: nombre
     attributes:
       label: Nombre del mod / Mod name
-      description: Como aparece en el Gestor de mods. / As shown in the mod manager.
+      description: Como aparece en Necronomicón Launcher. / As shown in the mod manager.
     validations:
       required: true
   - type: input
